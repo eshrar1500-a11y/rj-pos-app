@@ -146,7 +146,7 @@ class="bg-emerald-600 p-3.5 rounded w-full font-bold text-base shadow">LOGIN</bu
 <span class="text-gray-300">👥 2 persons</span>
 </div>
 
-<div id="cart" class="space-y-2.5 overflow-auto flex-1 font-bold"></div>
+<div id="cart" class="space-y-2.5 overflow-auto flex-1 font-bold min-h-[90px]"></div>
 <input id="note" class="bg-gray-800 p-3 rounded my-2.5 text-white font-bold text-sm outline-none" placeholder="Note / Special instruction">
 
 <div class="space-y-2 border-t border-gray-700 pt-2.5 font-bold text-sm">
@@ -457,23 +457,43 @@ function renderMenu(){
 let q=document.getElementById('search').value.toLowerCase();
 let arr=menu.filter(x=>x.name.toLowerCase().includes(q)&&(category==='all'||x.tag===category));
 
-document.getElementById('menuList').innerHTML=arr.map(x=>
-`<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg border border-gray-700 shadow-sm">
-<div><b class="text-white text-sm">${esc(x.name)}</b><span class="text-xs bg-gray-700 px-2 py-0.5 ml-2 rounded text-gray-200 font-bold">${esc(x.tag)}</span><p class="text-amber-400 font-black text-sm mt-1">${money(x.price)}</p></div>
-<button class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 rounded-lg text-white font-black text-xs shadow" onclick="addItem(${JSON.stringify(x.name).replace(/"/g,'&quot;')},${Number(x.price)})">ADD</button>
-</div>`).join('')||'<p class="text-gray-400 font-bold text-sm p-3">No items found</p>';
+document.getElementById('menuList').innerHTML=arr.map(x=>{
+  let inCart = cart.find(i=>i.name===x.name);
+  let qCount = inCart ? inCart.qty : 0;
+  let btnClass = qCount > 0 
+    ? "bg-amber-500 hover:bg-amber-400 text-black px-3.5 py-2.5 rounded-lg font-black text-xs shadow"
+    : "bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-lg font-black text-xs shadow";
+  let btnText = qCount > 0 ? `✓ ADDED (${qCount})` : "ADD";
+
+  return `<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg border ${qCount>0?'border-amber-500':'border-gray-700'} shadow-sm">
+<div>
+  <b class="text-white text-sm">${esc(x.name)}</b>
+  <span class="text-xs bg-gray-700 px-2 py-0.5 ml-2 rounded text-gray-200 font-bold">${esc(x.tag)}</span>
+  <p class="text-amber-400 font-black text-sm mt-1">${money(x.price)}</p>
+</div>
+<button class="${btnClass}" onclick="addItem(${JSON.stringify(x.name).replace(/"/g,'&quot;')},${Number(x.price)})">${btnText}</button>
+</div>`;
+}).join('')||'<p class="text-gray-400 font-bold text-sm p-3">No items found</p>';
 }
 
 function addItem(n,p){
 let x=cart.find(i=>i.name===n);
-x?x.qty++:cart.push({name:n,price:+p,qty:1});
+if(x){
+  x.qty++;
+} else {
+  x={name:n,price:+p,qty:1};
+  cart.push(x);
+}
 drawCart();
+renderMenu();
+msg(`✓ ${n} added (Qty: ${x.qty})`);
 }
 
 function qty(i,d){
 cart[i].qty+=d;
 if(cart[i].qty<1)cart.splice(i,1);
 drawCart();
+renderMenu();
 }
 
 function syncTokenFromFirebase() {
@@ -509,7 +529,7 @@ document.getElementById('cart').innerHTML=cart.length?cart.map((x,i)=>
 <b class="px-2.5 text-white text-base">${x.qty}</b>
 <button onclick="qty(${i},1)" class="px-2.5 py-1 bg-gray-700 rounded text-green-300 font-black text-base">+</button>
 <span class="text-amber-300 ml-2 text-sm">${money(x.price*x.qty)}</span>
-<button onclick="cart.splice(${i},1);drawCart()" class="text-red-400 font-black text-base ml-2.5 px-1.5">🗑️</button>
+<button onclick="cart.splice(${i},1);drawCart();renderMenu()" class="text-red-400 font-black text-base ml-2.5 px-1.5">🗑️</button>
 </div>`).join(''):
 '<p class="text-center text-gray-400 font-bold py-5 text-sm">No items added yet.</p>';
 
@@ -621,6 +641,7 @@ document.getElementById('note').value='';
 document.getElementById('discount').value=0;
 syncTokenFromFirebase();
 drawCart();
+renderMenu();
 
 }catch(e){
 console.error('SAVE ERROR:',e);
