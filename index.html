@@ -14,14 +14,19 @@ body{font-size:0.95rem;font-weight:600;}
 button{touch-action:manipulation}
 #receipt,#kot{display:none}
 @media print{
-body *{visibility:hidden!important}
-#receipt.printing,#receipt.printing *,
-#kot.printing,#kot.printing *{visibility:visible!important}
-#receipt.printing,#kot.printing{
-display:block!important;
-position:absolute;top:0;left:0;width:100%;
-padding:12px;background:white;color:black;font:14px monospace;font-weight:bold;
-}}
+  body > *:not(#printSheet){display:none!important}
+  #printSheet{
+    display:block!important;
+    position:static!important;
+    width:100%!important;
+    background:#fff!important;
+    color:#000!important;
+    padding:8px!important;
+    font:13px/1.4 monospace!important;
+    font-weight:bold!important;
+  }
+  .no-print{display:none!important}
+}
 </style>
 </head>
 
@@ -128,8 +133,8 @@ class="w-20 bg-gray-800 p-1.5 text-right text-white font-bold rounded text-sm" o
 
 <div class="grid grid-cols-3 gap-2 font-bold text-xs">
 <button id="saveBtn" onclick="saveBill()" class="bg-emerald-600 p-3.5 rounded font-black text-sm shadow">SAVE</button>
-<button onclick="printBill()" class="bg-blue-600 p-3.5 rounded font-black text-sm shadow">PRINT</button>
-<button onclick="printKot()" class="bg-amber-600 p-3.5 rounded font-black text-sm shadow">KOT</button>
+<button type="button" onclick="printBill()" class="bg-blue-600 active:bg-blue-700 p-3.5 rounded font-black text-sm shadow">PRINT</button>
+<button type="button" onclick="printKot()" class="bg-amber-600 active:bg-amber-700 p-3.5 rounded font-black text-sm shadow">KOT</button>
 </div>
 <p id="status" class="text-center mt-2 min-h-4 font-bold text-xs"></p>
 </section>
@@ -215,6 +220,17 @@ class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border b
 <div id="editMenu" class="overflow-auto flex-1 space-y-2.5 my-1"></div>
 <button onclick="menuClose()" class="bg-red-600 p-3 rounded text-white font-black text-xs mt-2 shadow">Close</button>
 </div>
+</div>
+
+<!-- PRINT PREVIEW MODAL (Mobile/Web Safe) -->
+<div id="printSheet" class="hidden fixed inset-0 z-[90] bg-black/85 flex items-center justify-center p-4">
+  <div class="bg-white text-black w-full max-w-sm rounded-xl p-4 shadow-2xl font-mono text-xs">
+    <div id="printContent"></div>
+    <div class="no-print flex gap-2 mt-4 pt-3 border-t border-gray-300">
+      <button type="button" onclick="window.print()" class="flex-1 bg-blue-600 text-white py-2.5 rounded font-sans font-black text-xs">🖨️ Print</button>
+      <button type="button" onclick="closePrintSheet()" class="flex-1 bg-gray-800 text-white py-2.5 rounded font-sans font-black text-xs">✕ Band Karein</button>
+    </div>
+  </div>
 </div>
 
 <div id="receipt">
@@ -429,7 +445,7 @@ drawCart();
 }
 
 function syncTokenFromFirebase() {
-    if(!db) return;
+    if(!db || !auth || !auth.currentUser) return;
     db.ref('orders').once('value').then(snapshot => {
         let orders = snapshot.val() || {};
         let arr = Object.values(orders);
@@ -454,7 +470,6 @@ function syncTokenFromFirebase() {
 }
 
 function drawCart(){
-syncTokenFromFirebase();
 document.getElementById('cart').innerHTML=cart.length?cart.map((x,i)=>
 `<div class="flex justify-between items-center bg-gray-800 p-2.5 rounded-lg border border-gray-700 text-sm font-bold">
 <span class="truncate flex-1 text-white">${esc(x.name)}</span>
@@ -617,21 +632,24 @@ ${enabled?`<p style="font-weight:bold">GST ${rate}%: ${money(tax)}</p>`:'<p styl
 <p style="font-weight:bold">Payment: ${order?.paymentMode||pay}</p>`;
 }
 
+function openPrintSheet(html){
+const sheet=document.getElementById('printSheet');
+document.getElementById('printContent').innerHTML=html;
+sheet.classList.remove('hidden');
+msg('Print preview ready ✓');
+}
+
+function closePrintSheet(){
+document.getElementById('printSheet').classList.add('hidden');
+}
+
 function printBill(){
 if(!cart.length){
 msg('ऑर्डर खाली है!',true);
 return;
 }
 receiptData();
-printEl('receipt');
-}
-
-function printEl(id){
-let el=document.getElementById(id);
-el.classList.add('printing');
-window.addEventListener('afterprint',()=>el.classList.remove('printing'),{once:true});
-window.print();
-setTimeout(()=>el.classList.remove('printing'),1500);
+openPrintSheet(document.getElementById('receipt').innerHTML);
 }
 
 function printKot(){
@@ -640,15 +658,17 @@ msg('ऑर्डर खाली है!',true);
 return;
 }
 
-document.getElementById('kToken').textContent='#'+token;
-document.getElementById('kTime').textContent=new Date().toLocaleString();
-
-document.getElementById('kItems').innerHTML=cart.map(x=>
-`<p style="display:flex;justify-content:space-between;font-weight:bold">
-<span>${esc(x.name)}</span><span>Qty ${x.qty}</span></p>`).join('');
-
-document.getElementById('kNote').textContent=document.getElementById('note').value;
-printEl('kot');
+const noteVal=(document.getElementById('note').value||'').trim();
+const kotHtml=`
+<h2 style="text-align:center;font-weight:bold;font-size:15px;margin-bottom:6px">KITCHEN ORDER TICKET</h2>
+<p style="font-weight:bold;margin-bottom:6px">Token #${esc(token)} | ${esc(new Date().toLocaleString())}</p>
+<hr style="border-top:1px dashed #000;margin:6px 0">
+${cart.map(x=>
+`<div style="display:flex;justify-content:space-between;font-weight:bold;margin:5px 0">
+<span>${esc(x.name)}</span><span>Qty ${esc(x.qty)}</span></div>`).join('')}
+${noteVal?`<hr style="border-top:1px dashed #000;margin:6px 0"><p style="font-weight:bold">Note: ${esc(noteVal)}</p>`:''}
+`;
+openPrintSheet(kotHtml);
 }
 
 /* BILL HISTORY */
@@ -680,7 +700,7 @@ function duplicate(k){
 let o=ordersCache[k];
 if(!o)return;
 receiptData(o);
-printEl('receipt');
+openPrintSheet(document.getElementById('receipt').innerHTML);
 }
 
 /* DASHBOARD AND REPORTS WITH PASSWORD-PROTECTED DELETE & WHATSAPP NOTIFICATION */
@@ -809,7 +829,6 @@ async function deleteDateReport(dateStr) {
         await db.ref('orders').update(updates);
         alert(dateStr + ' का पूरा डेटा डिलीट हो गया!');
 
-        // WhatsApp notification alert for number 8881544782
         let msgText = `Alert: Mister Shawarma par ${dateStr} ki sale report delete kar di gayi hai.`;
         let waUrl = `https://wa.me/918881544782?text=${encodeURIComponent(msgText)}`;
         if(confirm("क्या आप अपने WhatsApp नंबर (8881544782) पर इसका मैसेज भेजना चाहते हैं?")) {
@@ -913,7 +932,6 @@ onchange="menu[${i}].price=+this.value;menuSave()">
 document.getElementById('shopHead').textContent=shop;
 updateGSTButton();
 renderMenu();
-syncTokenFromFirebase();
 drawCart();
 payStyle();
 </script>
