@@ -9,8 +9,8 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <style>
-html{font-size:16px;}
-body{font-size:0.95rem;font-weight:600;}
+html{font-size:17px;}
+body{font-size:1rem;font-weight:700;letter-spacing:0.01em;}
 button{touch-action:manipulation}
 #receipt,#kot{display:none}
 
@@ -69,24 +69,24 @@ button{touch-action:manipulation}
 </style>
 </head>
 
-<body class="bg-gray-950 text-white font-semibold">
+<body class="bg-gray-950 text-white font-bold">
 
 <!-- LOGIN SCREEN -->
 <div id="loginScreen" class="fixed inset-0 z-[100] bg-gray-950 flex items-center justify-center p-5">
 <div class="bg-gray-900 w-full max-w-sm p-6 rounded-xl border border-gray-700 shadow-2xl">
 <h1 class="text-2xl text-center font-black text-amber-400 mb-2">Mister Shawarma POS</h1>
-<p class="text-center text-gray-300 font-bold mb-5 text-sm">Admin Login</p>
+<p class="text-center text-gray-100 font-bold mb-5 text-sm">Admin Login</p>
 
-<label class="block mb-1 font-bold text-gray-200 text-sm">मोबाइल नंबर</label>
+<label class="block mb-1 font-bold text-white text-sm">मोबाइल नंबर</label>
 <input id="loginPhone" value="8881544782" readonly
-class="bg-gray-800 p-3 rounded w-full mb-3 text-white font-bold text-sm">
+class="bg-gray-800 p-3 rounded w-full mb-3 text-white font-bold text-base">
 
-<label class="block mb-1 font-bold text-gray-200 text-sm">पासवर्ड</label>
+<label class="block mb-1 font-bold text-white text-sm">पासवर्ड</label>
 <input id="loginPassword" type="password" placeholder="अपना पासवर्ड डालें"
-class="bg-gray-800 p-3 rounded w-full mb-3 text-white font-bold text-sm">
+class="bg-gray-800 p-3 rounded w-full mb-3 text-white font-bold text-base">
 
 <button onclick="loginAdmin()" id="loginButton"
-class="bg-emerald-600 p-3.5 rounded w-full font-bold text-base shadow">LOGIN</button>
+class="bg-emerald-600 p-3.5 rounded w-full font-black text-base shadow text-white">LOGIN</button>
 
 <p id="loginMessage" class="text-center mt-3 text-red-400 font-bold text-sm"></p>
 </div>
@@ -96,19 +96,19 @@ class="bg-emerald-600 p-3.5 rounded w-full font-bold text-base shadow">LOGIN</bu
 <div id="appShell" class="hidden h-screen flex flex-col overflow-hidden">
 
 <header class="bg-gray-900 border-b border-gray-800 p-3.5 flex justify-between items-center">
-<div>
-<button onclick="drawer()" class="text-xl font-bold px-1.5">☰</button>
+<div class="flex items-center gap-1.5">
+<button onclick="drawer()" class="text-2xl font-black px-1.5 text-white">☰</button>
 <b class="bg-white text-black px-2 py-0.5 rounded text-base font-black"><span class="text-red-600">R</span>J</b>
-<span id="shopHead" class="font-bold text-base ml-1">Mister Shawarma</span>
+<span id="shopHead" class="font-black text-base ml-1 text-white">Mister Shawarma</span>
 </div>
-<div class="flex items-center gap-2.5">
-<button id="gstButton" onclick="toggleGST()" class="bg-red-600 px-3 py-2 rounded font-bold text-xs">GST OFF</button>
-<button onclick="settingsOpen()" class="font-bold text-xs bg-gray-800 px-3 py-2 rounded border border-gray-700">⚙️ Settings</button>
+<div class="flex items-center gap-2">
+<button id="gstButton" onclick="toggleGST()" class="bg-red-600 px-3 py-2 rounded font-black text-xs text-white">GST OFF</button>
+<button onclick="settingsOpen()" class="font-black text-xs bg-gray-800 px-3 py-2 rounded border border-gray-600 text-white">⚙️ Settings</button>
 </div>
 </header>
 
 <div id="drawerBox" class="hidden fixed inset-0 z-40 bg-black/70" onclick="this.classList.add('hidden')">
-<div class="bg-gray-900 w-64 h-full p-4 space-y-4 font-bold text-base" onclick="event.stopPropagation()">
+<div class="bg-gray-900 w-64 h-full p-4 space-y-4 font-bold text-base text-white" onclick="event.stopPropagation()">
 <button class="block w-full text-left py-1.5" onclick="go('pos')">🛒 New Order</button>
 <button class="block w-full text-left py-1.5" onclick="menuOpen()">✏️ Edit Menu</button>
 <button class="block w-full text-left py-1.5" onclick="go('dashboard')">📊 Dashboard</button>
@@ -122,121 +122,121 @@ class="bg-emerald-600 p-3.5 rounded w-full font-bold text-base shadow">LOGIN</bu
 <main class="flex-1 min-h-0 flex flex-col">
 
 <div id="pos" class="flex-1 min-h-0 flex flex-col">
-<div class="grid grid-cols-2 bg-gray-900 p-1.5 font-bold text-sm">
-<button id="newTab" class="bg-red-600 p-2.5 rounded shadow" onclick="tab('new')">New Order</button>
-<button id="billTab" class="p-2.5 text-gray-300" onclick="tab('billing')">Billing / Saved Bills</button>
+<div class="grid grid-cols-2 bg-gray-900 p-1.5 font-black text-sm">
+<button id="newTab" class="bg-red-600 p-2.5 rounded shadow text-white" onclick="tab('new')">New Order</button>
+<button id="billTab" class="p-2.5 text-gray-100" onclick="tab('billing')">Billing / Saved Bills</button>
 </div>
 
-<div id="newPanel" class="flex-1 min-h-0 grid md:grid-cols-2 gap-2 p-2 overflow-auto">
+<div id="newPanel" class="flex-1 min-h-0 grid md:grid-cols-2 gap-2.5 p-2.5 overflow-auto">
 
-<section class="bg-gray-900 rounded p-3 flex flex-col min-h-0">
-<input id="search" placeholder="🔍 Search item..." class="bg-gray-800 p-3 rounded mb-2.5 text-white font-bold text-sm outline-none" oninput="renderMenu()">
-<div class="flex gap-2 flex-wrap mb-2.5 font-bold text-xs">
-<button class="bg-gray-800 border border-gray-700 px-3 py-1.5 rounded text-white text-xs" onclick="category='all';renderMenu()">All</button>
-<button class="bg-gray-800 border border-gray-700 px-3 py-1.5 rounded text-white text-xs" onclick="category='Shawarmas';renderMenu()">Shawarmas</button>
-<button class="bg-gray-800 border border-gray-700 px-3 py-1.5 rounded text-white text-xs" onclick="category='Salads';renderMenu()">Salads</button>
-<button class="bg-gray-800 border border-gray-700 px-3 py-1.5 rounded text-white text-xs" onclick="category='Open Shawarmas';renderMenu()">Open Shawarmas</button>
+<section class="bg-gray-900 rounded-lg p-3 flex flex-col min-h-0 border border-gray-800">
+<input id="search" placeholder="🔍 Search item..." class="bg-gray-800 p-3 rounded-lg mb-2.5 text-white placeholder-gray-300 font-bold text-base outline-none border border-gray-700" oninput="renderMenu()">
+<div class="flex gap-2 flex-wrap mb-3 font-black text-xs">
+<button class="bg-gray-800 border border-gray-600 px-3 py-2 rounded-lg text-white text-xs font-black" onclick="category='all';renderMenu()">All</button>
+<button class="bg-gray-800 border border-gray-600 px-3 py-2 rounded-lg text-white text-xs font-black" onclick="category='Shawarmas';renderMenu()">Shawarmas</button>
+<button class="bg-gray-800 border border-gray-600 px-3 py-2 rounded-lg text-white text-xs font-black" onclick="category='Salads';renderMenu()">Salads</button>
+<button class="bg-gray-800 border border-gray-600 px-3 py-2 rounded-lg text-white text-xs font-black" onclick="category='Open Shawarmas';renderMenu()">Open Shawarmas</button>
 </div>
 <div id="menuList" class="overflow-auto space-y-2.5"></div>
 </section>
 
-<section class="bg-gray-900 rounded p-3 flex flex-col min-h-0">
-<div class="flex justify-between mb-2.5 font-bold text-sm">
-<span class="text-gray-300">Token <b id="token" class="text-amber-400 text-base">#1</b></span>
-<span class="text-gray-300">👥 2 persons</span>
+<section class="bg-gray-900 rounded-lg p-3 flex flex-col min-h-0 border border-gray-800">
+<div class="flex justify-between items-center mb-2.5 font-black text-sm">
+<span class="text-white text-base">Token <b id="token" class="text-amber-400 text-lg">#1</b></span>
+<span class="text-gray-100 text-sm">👥 2 persons</span>
 </div>
 
-<div id="cart" class="space-y-2.5 overflow-auto flex-1 font-bold min-h-[90px]"></div>
-<input id="note" class="bg-gray-800 p-3 rounded my-2.5 text-white font-bold text-sm outline-none" placeholder="Note / Special instruction">
+<div id="cart" class="space-y-2.5 overflow-auto flex-1 font-bold min-h-[100px]"></div>
+<input id="note" class="bg-gray-800 p-3 rounded-lg my-2.5 text-white placeholder-gray-300 font-bold text-sm outline-none border border-gray-700" placeholder="Note / Special instruction">
 
 <div class="space-y-2 border-t border-gray-700 pt-2.5 font-bold text-sm">
-<div class="flex justify-between text-gray-300"><span>Subtotal</span><b id="subtotal" class="text-white text-base">₹0</b></div>
-<div class="flex justify-between items-center text-gray-300">
+<div class="flex justify-between text-white"><span>Subtotal</span><b id="subtotal" class="text-white text-base font-black">₹0</b></div>
+<div class="flex justify-between items-center text-white">
 <span>Discount (%)</span>
 <input id="discount" type="number" value="0" min="0" max="100"
-class="w-20 bg-gray-800 p-1.5 text-right text-white font-bold rounded text-sm" oninput="totals()">
+class="w-20 bg-gray-800 p-1.5 text-right text-white font-black rounded border border-gray-700 text-sm" oninput="totals()">
 </div>
-<div class="flex justify-between text-gray-300">
-<span id="taxLabel">GST OFF</span><b id="tax" class="text-white text-base">₹0</b>
+<div class="flex justify-between text-white">
+<span id="taxLabel">GST OFF</span><b id="tax" class="text-white text-base font-black">₹0</b>
 </div>
-<div class="flex justify-between bg-gray-800 p-3 rounded text-base border border-gray-700">
-<span class="text-gray-200 font-bold">Total</span><b id="grand" class="text-amber-400 text-lg font-black">₹0</b>
+<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg text-base border border-gray-700">
+<span class="text-white font-black text-base">Total</span><b id="grand" class="text-amber-400 text-xl font-black">₹0</b>
 </div>
-</div>
-
-<div class="grid grid-cols-3 gap-2 my-2.5 font-bold text-xs">
-<button id="cash" onclick="pay='Cash';payStyle()" class="bg-emerald-600 p-3 rounded shadow text-xs">Cash</button>
-<button id="card" onclick="pay='Card';payStyle()" class="bg-gray-800 border border-gray-700 p-3 rounded text-gray-300 font-bold text-xs shadow">Card</button>
-<button id="due" onclick="pay='Due';payStyle()" class="bg-gray-800 border border-gray-700 p-3 rounded text-gray-300 font-bold text-xs shadow">Due</button>
 </div>
 
-<div class="grid grid-cols-3 gap-2 font-bold text-xs">
-<button id="saveBtn" onclick="saveBill()" class="bg-emerald-600 p-3.5 rounded font-black text-sm shadow">SAVE</button>
-<button type="button" onclick="printBill()" class="bg-blue-600 active:bg-blue-700 p-3.5 rounded font-black text-sm shadow">PRINT</button>
-<button type="button" onclick="printKot()" class="bg-amber-600 active:bg-amber-700 p-3.5 rounded font-black text-sm shadow">KOT</button>
+<div class="grid grid-cols-3 gap-2 my-2.5 font-black text-xs">
+<button id="cash" onclick="pay='Cash';payStyle()" class="bg-emerald-600 p-3 rounded-lg shadow text-xs text-white font-black">Cash</button>
+<button id="card" onclick="pay='Card';payStyle()" class="bg-gray-800 border border-gray-600 p-3 rounded-lg text-white font-black text-xs shadow">Card</button>
+<button id="due" onclick="pay='Due';payStyle()" class="bg-gray-800 border border-gray-600 p-3 rounded-lg text-white font-black text-xs shadow">Due</button>
 </div>
-<p id="status" class="text-center mt-2 min-h-4 font-bold text-xs"></p>
+
+<div class="grid grid-cols-3 gap-2 font-black text-xs">
+<button id="saveBtn" onclick="saveBill()" class="bg-emerald-600 p-3.5 rounded-lg font-black text-sm shadow text-white">SAVE</button>
+<button type="button" onclick="printBill()" class="bg-blue-600 active:bg-blue-700 p-3.5 rounded-lg font-black text-sm shadow text-white">PRINT</button>
+<button type="button" onclick="printKot()" class="bg-amber-600 active:bg-amber-700 p-3.5 rounded-lg font-black text-sm shadow text-white">KOT</button>
+</div>
+<p id="status" class="text-center mt-2 min-h-5 font-black text-sm"></p>
 </section>
 </div>
 
 <div id="billingPanel" class="hidden p-3.5 overflow-auto">
-<button onclick="historyLoad()" class="bg-blue-600 p-3 rounded mb-3.5 font-bold text-sm shadow">Refresh Bills</button>
+<button onclick="historyLoad()" class="bg-blue-600 p-3 rounded-lg mb-3.5 font-black text-sm shadow text-white">Refresh Bills</button>
 <div id="history" class="space-y-2.5 font-bold"></div>
 </div>
 </div>
 
 <div id="dashboard" class="hidden p-4 font-bold">
 <h2 class="text-lg text-amber-400 font-black mb-2">Dashboard</h2>
-<p id="dash" class="text-base text-gray-200"></p>
-<button onclick="go('pos')" class="bg-red-600 p-2.5 rounded mt-3 text-sm font-bold shadow">Back</button>
+<p id="dash" class="text-base text-white"></p>
+<button onclick="go('pos')" class="bg-red-600 p-2.5 rounded-lg mt-3 text-sm font-black shadow text-white">Back</button>
 </div>
 
 <div id="reports" class="hidden p-4 font-bold overflow-auto">
 <h2 class="text-lg text-amber-400 font-black mb-3.5">📈 Sale Reports (Date wise)</h2>
 <div id="reportContainer" class="space-y-3">
-<p class="text-gray-400 text-sm">Loading reports...</p>
+<p class="text-gray-200 text-sm">Loading reports...</p>
 </div>
-<button onclick="go('pos')" class="bg-red-600 px-5 py-2.5 rounded mt-4 text-sm font-bold shadow block">← Back to Order</button>
+<button onclick="go('pos')" class="bg-red-600 px-5 py-2.5 rounded-lg mt-4 text-sm font-black shadow block text-white">← Back to Order</button>
 </div>
 
 <div id="tables" class="hidden p-4 font-bold">
 <h2 class="text-lg text-amber-400 font-black mb-2">Running Tables</h2>
-<button onclick="go('pos')" class="bg-red-600 p-2.5 rounded mt-3 text-sm font-bold shadow">Back</button>
+<button onclick="go('pos')" class="bg-red-600 p-2.5 rounded-lg mt-3 text-sm font-black shadow text-white">Back</button>
 </div>
 
 </main>
 
-<footer class="bg-gray-900 grid grid-cols-4 text-center p-2.5 font-bold text-xs border-t border-gray-800">
-<button onclick="go('pos')" class="text-red-500 text-xs">🛒 Order</button>
-<button onclick="go('tables')" class="text-gray-300 text-xs">🪑 Tables</button>
-<button onclick="go('reports')" class="text-gray-300 text-xs">📊 Reports</button>
-<button onclick="settingsOpen()" class="text-gray-300 text-xs">⚙️ Settings</button>
+<footer class="bg-gray-900 grid grid-cols-4 text-center p-2.5 font-black text-xs border-t border-gray-800">
+<button onclick="go('pos')" class="text-red-400 text-xs font-black">🛒 Order</button>
+<button onclick="go('tables')" class="text-white text-xs font-black">🪑 Tables</button>
+<button onclick="go('reports')" class="text-white text-xs font-black">📊 Reports</button>
+<button onclick="settingsOpen()" class="text-white text-xs font-black">⚙️ Settings</button>
 </footer>
 
 <div id="settings" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
 <div class="bg-gray-900 p-6 rounded-xl w-full max-w-sm max-h-[90vh] overflow-auto font-bold text-sm border border-gray-700 shadow-2xl space-y-3.5">
 <h3 class="text-amber-400 font-black text-lg mb-1">⚙️ Restaurant Settings</h3>
-<label class="block mb-1 text-gray-300 text-xs">Shop Name</label>
+<label class="block mb-1 text-white text-xs font-black">Shop Name</label>
 <input id="shopName" class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border border-gray-700 text-sm">
 
-<label class="block mb-1 text-gray-300 text-xs">Mobile Number</label>
+<label class="block mb-1 text-white text-xs font-black">Mobile Number</label>
 <input id="shopPhone" class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border border-gray-700 text-sm" placeholder="दुकान का फोन नंबर">
 
-<label class="flex items-center gap-2.5 mb-2 text-gray-200 pt-1 text-xs">
+<label class="flex items-center gap-2.5 mb-2 text-white pt-1 text-xs font-black">
 <input id="gstEnabled" type="checkbox" onchange="settingsTaxPreview()" class="w-4 h-4">
 GST चालू करें
 </label>
 
-<label class="block mb-1 text-gray-300 text-xs">GST प्रतिशत (%)</label>
+<label class="block mb-1 text-white text-xs font-black">GST प्रतिशत (%)</label>
 <input id="gstRate" type="number" min="0" max="100" value="5"
 class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border border-gray-700 text-sm">
 
-<label class="block mb-1 text-gray-300 text-xs">GST नंबर (GSTIN)</label>
+<label class="block mb-1 text-white text-xs font-black">GST नंबर (GSTIN)</label>
 <input id="gstNumber" class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border border-gray-700 uppercase text-sm" placeholder="GST नंबर">
 
 <div class="flex justify-end gap-2.5 pt-2 border-t border-gray-800">
-<button onclick="settingsClose()" class="bg-gray-700 px-4 py-2.5 rounded text-white font-bold text-xs">Cancel</button>
-<button onclick="settingsSave()" class="bg-emerald-600 px-4 py-2.5 rounded text-white font-bold text-xs shadow">Save Settings</button>
+<button onclick="settingsClose()" class="bg-gray-700 px-4 py-2.5 rounded text-white font-black text-xs">Cancel</button>
+<button onclick="settingsSave()" class="bg-emerald-600 px-4 py-2.5 rounded text-white font-black text-xs shadow">Save Settings</button>
 </div>
 </div>
 </div>
@@ -421,7 +421,7 @@ return `${datePart} at ${timePart}`;
 function msg(t,err=false){
 let s=document.getElementById('status');
 s.textContent=t;
-s.className='text-center mt-2 font-bold text-sm '+(err?'text-red-400':'text-emerald-400');
+s.className='text-center mt-2 font-black text-sm '+(err?'text-red-400':'text-emerald-300');
 }
 
 function drawer(){
@@ -442,8 +442,8 @@ if(v==='dashboard'||v==='reports')stats();
 function tab(t){
 document.getElementById('newPanel').classList.toggle('hidden',t!=='new');
 document.getElementById('billingPanel').classList.toggle('hidden',t!=='billing');
-document.getElementById('newTab').className=t==='new'?'bg-red-600 p-2.5 rounded shadow font-bold text-sm':'p-2.5 text-gray-300 font-bold text-sm';
-document.getElementById('billTab').className=t==='billing'?'bg-red-600 p-2.5 rounded shadow font-bold text-sm':'p-2.5 text-gray-300 font-bold text-sm';
+document.getElementById('newTab').className=t==='new'?'bg-red-600 p-2.5 rounded shadow font-black text-sm text-white':'p-2.5 text-gray-100 font-black text-sm';
+document.getElementById('billTab').className=t==='billing'?'bg-red-600 p-2.5 rounded shadow font-black text-sm text-white':'p-2.5 text-gray-100 font-black text-sm';
 if(t==='billing')historyLoad();
 }
 
@@ -461,19 +461,21 @@ document.getElementById('menuList').innerHTML=arr.map(x=>{
   let inCart = cart.find(i=>i.name===x.name);
   let qCount = inCart ? inCart.qty : 0;
   let btnClass = qCount > 0 
-    ? "bg-amber-500 hover:bg-amber-400 text-black px-3.5 py-2.5 rounded-lg font-black text-xs shadow"
-    : "bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-lg font-black text-xs shadow";
+    ? "bg-amber-400 hover:bg-amber-300 text-black px-3.5 py-2.5 rounded-lg font-black text-xs shadow shrink-0"
+    : "bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-lg font-black text-xs shadow shrink-0";
   let btnText = qCount > 0 ? `✓ ADDED (${qCount})` : "ADD";
 
-  return `<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg border ${qCount>0?'border-amber-500':'border-gray-700'} shadow-sm">
-<div>
-  <b class="text-white text-sm">${esc(x.name)}</b>
-  <span class="text-xs bg-gray-700 px-2 py-0.5 ml-2 rounded text-gray-200 font-bold">${esc(x.tag)}</span>
-  <p class="text-amber-400 font-black text-sm mt-1">${money(x.price)}</p>
+  return `<div class="flex justify-between items-center gap-2 bg-gray-800 p-3 rounded-lg border ${qCount>0?'border-amber-400':'border-gray-700'} shadow-sm">
+<div class="min-w-0">
+  <b class="text-white text-sm font-black block leading-snug">${esc(x.name)}</b>
+  <div class="flex items-center gap-2 mt-1">
+    <span class="text-xs bg-gray-700 px-2 py-0.5 rounded text-white font-bold">${esc(x.tag)}</span>
+    <span class="text-amber-400 font-black text-base">${money(x.price)}</span>
+  </div>
 </div>
 <button class="${btnClass}" onclick="addItem(${JSON.stringify(x.name).replace(/"/g,'&quot;')},${Number(x.price)})">${btnText}</button>
 </div>`;
-}).join('')||'<p class="text-gray-400 font-bold text-sm p-3">No items found</p>';
+}).join('')||'<p class="text-gray-200 font-bold text-sm p-3">No items found</p>';
 }
 
 function addItem(n,p){
@@ -523,15 +525,15 @@ function syncTokenFromFirebase() {
 
 function drawCart(){
 document.getElementById('cart').innerHTML=cart.length?cart.map((x,i)=>
-`<div class="flex justify-between items-center bg-gray-800 p-2.5 rounded-lg border border-gray-700 text-sm font-bold">
-<span class="truncate flex-1 text-white">${esc(x.name)}</span>
-<button onclick="qty(${i},-1)" class="px-2.5 py-1 bg-gray-700 rounded text-red-300 font-black text-base">−</button>
-<b class="px-2.5 text-white text-base">${x.qty}</b>
-<button onclick="qty(${i},1)" class="px-2.5 py-1 bg-gray-700 rounded text-green-300 font-black text-base">+</button>
-<span class="text-amber-300 ml-2 text-sm">${money(x.price*x.qty)}</span>
-<button onclick="cart.splice(${i},1);drawCart();renderMenu()" class="text-red-400 font-black text-base ml-2.5 px-1.5">🗑️</button>
+`<div class="flex justify-between items-center gap-1.5 bg-gray-800 p-2.5 rounded-lg border border-gray-700 text-sm font-black">
+<span class="flex-1 text-white text-sm font-black leading-tight">${esc(x.name)}</span>
+<button onclick="qty(${i},-1)" class="px-3 py-1.5 bg-gray-700 rounded text-white font-black text-base border border-gray-600">−</button>
+<b class="px-2 text-white text-base font-black">${x.qty}</b>
+<button onclick="qty(${i},1)" class="px-3 py-1.5 bg-gray-700 rounded text-white font-black text-base border border-gray-600">+</button>
+<span class="text-amber-400 ml-1 text-sm font-black whitespace-nowrap">${money(x.price*x.qty)}</span>
+<button onclick="cart.splice(${i},1);drawCart();renderMenu()" class="text-red-400 font-black text-base ml-1 px-1">🗑️</button>
 </div>`).join(''):
-'<p class="text-center text-gray-400 font-bold py-5 text-sm">No items added yet.</p>';
+'<p class="text-center text-gray-200 font-bold py-5 text-sm">No items added yet.</p>';
 
 totals();
 }
@@ -555,14 +557,14 @@ return{sub,dp,disc,tax,grand};
 function payStyle(){
 ['Cash','Card','Due'].forEach(x=>
 document.getElementById(x.toLowerCase()).className=
-(pay===x?'bg-emerald-600 text-white font-black shadow':'bg-gray-800 border border-gray-700 text-gray-300 font-bold')+' p-3 rounded text-xs shadow-sm');
+(pay===x?'bg-emerald-600 text-white font-black shadow':'bg-gray-800 border border-gray-600 text-white font-black')+' p-3 rounded-lg text-xs shadow-sm');
 }
 
 /* GST BUTTON */
 function updateGSTButton(){
 let b=document.getElementById('gstButton');
 b.textContent=gstEnabled?'GST ON':'GST OFF';
-b.className=(gstEnabled?'bg-emerald-600':'bg-red-600')+' px-3 py-2 rounded font-bold text-xs shadow';
+b.className=(gstEnabled?'bg-emerald-600':'bg-red-600')+' px-3 py-2 rounded font-black text-xs shadow text-white';
 }
 
 function toggleGST(){
@@ -812,11 +814,11 @@ h.innerHTML=a.map(([k,o])=>
 `<div class="bg-gray-900 p-3.5 rounded-lg border border-gray-800 flex justify-between gap-3 font-bold text-sm">
 <div>
 <b class="text-amber-400 text-base">Token #${o.token}</b> <span class="text-white ml-1.5 text-base">${money(o.total)}</span>
-<p class="text-gray-200 mt-1.5 text-xs">${(o.items||[]).map(i=>esc(i.name)+' ×'+i.qty).join(', ')}</p>
-<small class="text-gray-400 mt-1 block text-xs">${o.timestamp ? new Date(Number(o.timestamp)).toLocaleString() : 'Date N/A'} | ${o.paymentMode}</small>
+<p class="text-white mt-1.5 text-xs">${(o.items||[]).map(i=>esc(i.name)+' ×'+i.qty).join(', ')}</p>
+<small class="text-gray-200 mt-1 block text-xs">${o.timestamp ? new Date(Number(o.timestamp)).toLocaleString() : 'Date N/A'} | ${o.paymentMode}</small>
 </div>
 <button class="bg-blue-600 hover:bg-blue-500 px-3.5 py-2.5 rounded-lg text-white font-black shadow h-fit text-xs" onclick="duplicate('${k}')">Duplicate Print</button>
-</div>`).join('')||'<p class="text-gray-400 text-sm">No saved bills</p>';
+</div>`).join('')||'<p class="text-gray-200 text-sm">No saved bills</p>';
 
 }catch(e){
 h.textContent='Firebase Error: '+e.message;
@@ -832,7 +834,7 @@ openPrintSheet(buildReceiptSlipHtml(o));
 /* DASHBOARD AND REPORTS WITH PASSWORD-PROTECTED DELETE & WHATSAPP NOTIFICATION */
 async function stats(){
 let container = document.getElementById('reportContainer');
-container.innerHTML = '<p class="text-gray-400 text-sm">Loading reports...</p>';
+container.innerHTML = '<p class="text-gray-200 text-sm">Loading reports...</p>';
 
 try{
 let snap = await db.ref('orders').once('value');
@@ -886,12 +888,12 @@ let html = `
 `;
 
 if(sortedDates.length === 0) {
-    html += `<div class="p-5 text-center text-gray-400 col-span-4 text-sm">No sale records found.</div>`;
+    html += `<div class="p-5 text-center text-gray-200 col-span-4 text-sm">No sale records found.</div>`;
 } else {
     sortedDates.forEach(dt => {
         let safeDtName = dt.replace(/'/g, "\\'");
         html += `
-        <div class="grid grid-cols-4 p-3 border-b border-gray-800 text-gray-200 items-center font-bold">
+        <div class="grid grid-cols-4 p-3 border-b border-gray-800 text-white items-center font-bold">
             <span>${dt}</span>
             <span class="text-center text-amber-300">${dateMap[dt].count}</span>
             <span class="text-right text-white">${money(dateMap[dt].sale)}</span>
@@ -903,7 +905,7 @@ if(sortedDates.length === 0) {
     });
     
     html += `
-    <div class="grid grid-cols-4 p-3.5 bg-gray-800/90 font-black text-base text-emerald-400 border-t border-gray-700 items-center">
+    <div class="grid grid-cols-4 p-3.5 bg-gray-800/90 font-black text-base text-emerald-300 border-t border-gray-700 items-center">
         <span>Grand Total</span>
         <span class="text-center text-amber-400">${grandTotalOrders}</span>
         <span class="text-right">${money(grandTotalSale)}</span>
