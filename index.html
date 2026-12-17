@@ -13,19 +13,58 @@ html{font-size:16px;}
 body{font-size:0.95rem;font-weight:600;}
 button{touch-action:manipulation}
 #receipt,#kot{display:none}
+
+/* Same Compact Receipt Slip Styling */
+.slip-box{
+  width:100%;
+  max-width:340px;
+  margin:0 auto;
+  background:#ffffff;
+  color:#111827;
+  padding:14px 12px;
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.35;
+}
+.slip-center{text-align:center;}
+.slip-shop{font-size:20px;font-weight:900;letter-spacing:0.4px;text-transform:uppercase;color:#000;}
+.slip-sub{font-size:11px;font-weight:700;letter-spacing:0.6px;color:#374151;margin-top:2px;text-transform:uppercase;}
+.slip-dt{font-size:12px;font-weight:700;color:#1f2937;margin-top:4px;}
+.slip-dash{border-top:1.5px dashed #9ca3af;margin:10px 0;}
+.slip-solid{border-top:1px solid #d1d5db;margin:8px 0;}
+.slip-tok-label{font-size:11px;font-weight:800;letter-spacing:1px;color:#374151;text-transform:uppercase;}
+.slip-tok-num{font-size:34px;font-weight:900;line-height:1.05;color:#000;margin:3px 0;}
+.slip-meta{font-size:12px;font-weight:800;color:#111827;margin-top:2px;}
+.slip-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.slip-head{font-size:11px;font-weight:800;letter-spacing:0.6px;color:#4b5563;text-transform:uppercase;margin-bottom:6px;}
+.slip-item-name{font-size:13px;font-weight:900;color:#111827;text-transform:uppercase;word-break:break-word;}
+.slip-item-calc{font-size:12px;font-weight:800;color:#111827;white-space:nowrap;}
+.slip-subline{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#1f2937;margin:4px 0;}
+.slip-grand-wrap{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px;}
+.slip-grand-lbl{font-size:14px;font-weight:900;letter-spacing:0.4px;color:#000;text-transform:uppercase;}
+.slip-grand-val{font-size:28px;font-weight:900;line-height:1;color:#000;}
+.slip-foot-note{text-align:center;font-size:12px;font-weight:800;color:#1f2937;margin-top:10px;}
+
 @media print{
-  body > *:not(#printSheet){display:none!important}
+  @page{margin:4mm;}
+  body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important;}
+  body > *:not(#printSheet){display:none!important;}
   #printSheet{
     display:block!important;
     position:static!important;
-    width:100%!important;
     background:#fff!important;
-    color:#000!important;
-    padding:8px!important;
-    font:13px/1.4 monospace!important;
-    font-weight:bold!important;
+    padding:0!important;
+    margin:0!important;
   }
-  .no-print{display:none!important}
+  #printSheet > div{
+    box-shadow:none!important;
+    border-radius:0!important;
+    max-width:100%!important;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .slip-box{max-width:100%!important;padding:4px!important;}
+  .no-print{display:none!important;}
 }
 </style>
 </head>
@@ -222,34 +261,19 @@ class="bg-gray-800 p-3 w-full rounded text-white font-bold outline-none border b
 </div>
 </div>
 
-<!-- PRINT PREVIEW MODAL (Mobile/Web Safe) -->
-<div id="printSheet" class="hidden fixed inset-0 z-[90] bg-black/85 flex items-center justify-center p-4">
-  <div class="bg-white text-black w-full max-w-sm rounded-xl p-4 shadow-2xl font-mono text-xs">
+<!-- SAME-SIZE COMPACT SLIP PREVIEW MODAL -->
+<div id="printSheet" class="hidden fixed inset-0 z-[90] bg-black/85 flex items-center justify-center p-3 overflow-auto">
+  <div class="bg-white text-black w-full max-w-[356px] rounded-xl p-2 shadow-2xl my-auto">
     <div id="printContent"></div>
-    <div class="no-print flex gap-2 mt-4 pt-3 border-t border-gray-300">
-      <button type="button" onclick="window.print()" class="flex-1 bg-blue-600 text-white py-2.5 rounded font-sans font-black text-xs">🖨️ Print</button>
-      <button type="button" onclick="closePrintSheet()" class="flex-1 bg-gray-800 text-white py-2.5 rounded font-sans font-black text-xs">✕ Band Karein</button>
+    <div class="no-print flex gap-2 mt-3 pt-2.5 border-t border-gray-200 px-2 pb-1">
+      <button type="button" onclick="window.print()" class="flex-1 bg-blue-600 text-white py-2.5 rounded-lg font-bold text-xs">🖨️ Print</button>
+      <button type="button" onclick="closePrintSheet()" class="flex-1 bg-gray-800 text-white py-2.5 rounded-lg font-bold text-xs">✕ Band Karein</button>
     </div>
   </div>
 </div>
 
-<div id="receipt">
-<h2 id="rShop" style="text-align:center;font-weight:bold;font-size:16px"></h2>
-<p id="rGst" style="text-align:center;font-size:11px;font-weight:bold"></p>
-<p id="rPhone" style="text-align:center;font-size:11px;font-weight:bold;margin-bottom:4px"></p>
-<p style="text-align:center;font-weight:bold">CUSTOMER BILL</p>
-<p>Token: <span id="rToken"></span></p><hr>
-<div id="rItems"></div><hr>
-<div id="rTotals"></div>
-<p style="text-align:center;margin-top:12px;font-weight:bold">Thank You! Visit Again.</p>
-</div>
-
-<div id="kot">
-<h2 style="text-align:center;font-weight:bold">KITCHEN ORDER TICKET</h2>
-<p>Token <span id="kToken"></span> | <span id="kTime"></span></p><hr>
-<div id="kItems"></div>
-<p id="kNote" style="font-weight:bold"></p>
-</div>
+<div id="receipt"></div>
+<div id="kot"></div>
 
 </div><!-- END MAIN APP -->
 
@@ -385,6 +409,14 @@ let menu=JSON.parse(localStorage.getItem('rj_menu_items')||'null')||
 defaultItems.map(x=>({name:x[0],price:x[1],tag:x[2]}));
 
 const money=n=>'₹'+Math.round(Number(n)||0);
+const pad2=n=>String(Math.max(0,Number(n)||0)).padStart(2,'0');
+
+function formatSlipDate(ts){
+const d=ts?new Date(Number(ts)):new Date();
+const datePart=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const timePart=d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
+return `${datePart} at ${timePart}`;
+}
 
 function msg(t,err=false){
 let s=document.getElementById('status');
@@ -600,43 +632,129 @@ b.textContent='SAVE';
 }
 }
 
-function receiptData(order){
-let t=totals();
-let items=order?order.items:cart;
-let sub=order?order.subtotal:t.sub;
-let dp=order?order.discountPercent:t.dp;
-let disc=order?order.discountAmount:Math.round(t.disc);
-let tax=order?order.tax:t.tax;
-let grand=order?order.total:t.grand;
-let enabled=order?!!order.gstEnabled:gstEnabled;
-let rate=order?Number(order.gstRate||0):gstRate;
-let num=order?order.gstNumber:gstNumber;
-let phone=order?order.shopPhone:shopPhone;
+/* SAME COMPACT SLIP GENERATOR */
+function buildReceiptSlipHtml(order){
+const t=totals();
+const items=order?order.items:cart;
+const sub=order?order.subtotal:t.sub;
+const dp=order?order.discountPercent:t.dp;
+const disc=order?order.discountAmount:Math.round(t.disc);
+const tax=order?order.tax:t.tax;
+const grand=order?order.total:t.grand;
+const enabled=order?!!order.gstEnabled:gstEnabled;
+const rate=order?Number(order.gstRate||0):gstRate;
+const num=order?order.gstNumber:gstNumber;
+const phone=order?order.shopPhone:shopPhone;
+const tokNum=order?.token||token;
+const mode=order?.paymentMode||pay;
+const dtText=formatSlipDate(order?.timestamp);
+const totalQty=items.reduce((s,i)=>s+(Number(i.qty)||0),0);
+const shopTitle=order?.shopName||shop;
 
-document.getElementById('rShop').textContent=order?.shopName||shop;
-document.getElementById('rGst').textContent=num?("GSTIN: "+num):"";
-document.getElementById('rPhone').textContent=phone?("Phone: "+phone):"";
-document.getElementById('rToken').textContent='#'+(order?.token||token);
+const itemsHtml=items.map(i=>{
+const q=Number(i.qty)||0;
+const r=Math.round(Number(i.price)||0);
+const amt=q*r;
+return `
+<div class="slip-row" style="margin:6px 0;">
+  <span class="slip-item-name">${esc(i.name)}</span>
+  <span class="slip-item-calc">${q} × ₹${r} = ₹${amt}</span>
+</div>`;
+}).join('');
 
-document.getElementById('rItems').innerHTML=items.map(i=>
-`<div style="display:flex;justify-content:space-between;margin:4px 0;font-weight:bold">
-<span>${esc(i.name)} ×${i.qty}</span>
-<span>${money(i.price*i.qty)}</span>
-</div>`).join('');
+return `
+<div class="slip-box">
+  <div class="slip-center">
+    <div class="slip-shop">${esc(shopTitle)}</div>
+    <div class="slip-sub">SHAWARMA &amp; GRILL COUNTER</div>
+    ${phone?`<div class="slip-dt">Ph: ${esc(phone)}</div>`:''}
+    ${num?`<div class="slip-dt">GSTIN: ${esc(num)}</div>`:''}
+    <div class="slip-dt">${esc(dtText)}</div>
+  </div>
 
-document.getElementById('rTotals').innerHTML=
-`<p style="font-weight:bold">Subtotal: ${money(sub)}</p>
-${dp?`<p style="font-weight:bold">Discount (${dp}%): -${money(disc)}</p>`:''}
-${enabled?`<p style="font-weight:bold">GST ${rate}%: ${money(tax)}</p>`:'<p style="font-weight:bold">GST: OFF</p>'}
-<h3 style="font-size:15px;font-weight:bold">Total: ${money(grand)}</h3>
-<p style="font-weight:bold">Payment: ${order?.paymentMode||pay}</p>`;
+  <div class="slip-dash"></div>
+
+  <div class="slip-center">
+    <div class="slip-tok-label">COUNTER TOKEN NUMBER</div>
+    <div class="slip-tok-num">#${pad2(tokNum)}</div>
+    <div class="slip-meta">Bill No: ${Number(tokNum)||1} • PICK UP / TOKEN</div>
+  </div>
+
+  <div class="slip-dash"></div>
+
+  <div class="slip-row slip-head">
+    <span>ITEM</span>
+    <span>QTY × RATE = AMT</span>
+  </div>
+  <div class="slip-solid"></div>
+  ${itemsHtml}
+
+  <div class="slip-dash"></div>
+
+  <div class="slip-subline"><span>Total Qty</span><span>${totalQty}</span></div>
+  ${dp?`<div class="slip-subline"><span>Subtotal</span><span>${money(sub)}</span></div>
+  <div class="slip-subline"><span>Discount (${dp}%)</span><span>-${money(disc)}</span></div>`:''}
+  ${enabled?`<div class="slip-subline"><span>GST (${rate}%)</span><span>${money(tax)}</span></div>`:''}
+
+  <div class="slip-grand-wrap">
+    <span class="slip-grand-lbl">GRAND TOTAL</span>
+    <span class="slip-grand-val">${money(grand)}</span>
+  </div>
+
+  <div class="slip-subline" style="margin-top:8px;">
+    <span>Mode: <b>${esc(mode)}</b></span>
+    <span><b>${mode==='Due'?'DUE':'PAID ✓'}</b></span>
+  </div>
+
+  <div class="slip-solid"></div>
+  <div class="slip-foot-note">Thank you for visiting ${esc(shopTitle)}!</div>
+</div>`;
+}
+
+function buildKotSlipHtml(){
+const noteVal=(document.getElementById('note').value||'').trim();
+const totalQty=cart.reduce((s,i)=>s+(Number(i.qty)||0),0);
+
+return `
+<div class="slip-box">
+  <div class="slip-center">
+    <div class="slip-shop">KITCHEN ORDER TICKET</div>
+    <div class="slip-sub">${esc(shop)}</div>
+    <div class="slip-dt">${esc(formatSlipDate())}</div>
+  </div>
+
+  <div class="slip-dash"></div>
+
+  <div class="slip-center">
+    <div class="slip-tok-label">COUNTER TOKEN NUMBER</div>
+    <div class="slip-tok-num">#${pad2(token)}</div>
+    <div class="slip-meta">KOT • Total Qty: ${totalQty}</div>
+  </div>
+
+  <div class="slip-dash"></div>
+
+  <div class="slip-row slip-head">
+    <span>ITEM</span>
+    <span>QTY</span>
+  </div>
+  <div class="slip-solid"></div>
+  ${cart.map(x=>`
+  <div class="slip-row" style="margin:6px 0;">
+    <span class="slip-item-name">${esc(x.name)}</span>
+    <span class="slip-item-calc">× ${Number(x.qty)||0}</span>
+  </div>`).join('')}
+
+  ${noteVal?`<div class="slip-dash"></div><div class="slip-meta">Note: ${esc(noteVal)}</div>`:''}
+  <div class="slip-dash"></div>
+  <div class="slip-foot-note">Kitchen Copy</div>
+</div>`;
 }
 
 function openPrintSheet(html){
 const sheet=document.getElementById('printSheet');
 document.getElementById('printContent').innerHTML=html;
 sheet.classList.remove('hidden');
-msg('Print preview ready ✓');
+msg('Print slip ready ✓');
 }
 
 function closePrintSheet(){
@@ -648,8 +766,7 @@ if(!cart.length){
 msg('ऑर्डर खाली है!',true);
 return;
 }
-receiptData();
-openPrintSheet(document.getElementById('receipt').innerHTML);
+openPrintSheet(buildReceiptSlipHtml());
 }
 
 function printKot(){
@@ -657,18 +774,7 @@ if(!cart.length){
 msg('ऑर्डर खाली है!',true);
 return;
 }
-
-const noteVal=(document.getElementById('note').value||'').trim();
-const kotHtml=`
-<h2 style="text-align:center;font-weight:bold;font-size:15px;margin-bottom:6px">KITCHEN ORDER TICKET</h2>
-<p style="font-weight:bold;margin-bottom:6px">Token #${esc(token)} | ${esc(new Date().toLocaleString())}</p>
-<hr style="border-top:1px dashed #000;margin:6px 0">
-${cart.map(x=>
-`<div style="display:flex;justify-content:space-between;font-weight:bold;margin:5px 0">
-<span>${esc(x.name)}</span><span>Qty ${esc(x.qty)}</span></div>`).join('')}
-${noteVal?`<hr style="border-top:1px dashed #000;margin:6px 0"><p style="font-weight:bold">Note: ${esc(noteVal)}</p>`:''}
-`;
-openPrintSheet(kotHtml);
+openPrintSheet(buildKotSlipHtml());
 }
 
 /* BILL HISTORY */
@@ -699,8 +805,7 @@ h.textContent='Firebase Error: '+e.message;
 function duplicate(k){
 let o=ordersCache[k];
 if(!o)return;
-receiptData(o);
-openPrintSheet(document.getElementById('receipt').innerHTML);
+openPrintSheet(buildReceiptSlipHtml(o));
 }
 
 /* DASHBOARD AND REPORTS WITH PASSWORD-PROTECTED DELETE & WHATSAPP NOTIFICATION */
